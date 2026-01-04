@@ -14,7 +14,9 @@ app.use(express.urlencoded({ extended: true }))
 app.use( express.static(path.join(__dirname, 'public')))
 app.set('view engine', 'ejs')
 
-
+app.use('/', (req, res) => {
+    res.send('API is working');
+});
 app.use('/owners', ownerRouter)
 app.use('/users', userRouter)
 app.use('/products', productRouter)
